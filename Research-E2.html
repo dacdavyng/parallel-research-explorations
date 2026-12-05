@@ -516,9 +516,21 @@ html:not([data-exploration="2"]) .row .me .run-details{font:inherit;color:inheri
 .gate-alert-message [class~="text-sm"] { font-size: 13px; line-height: 18px; }
 .gate-alert-link { height: auto; padding: 0; color: inherit; text-transform: none; text-decoration: underline; font: 500 13px/20px var(--sans); }
 
-.research-activity { border: 0; border-radius: 0; }
+.research-activity { border: 0; border-radius: 0; overflow: visible; }
 .research-activity .tabs, .research-activity .row, .research-activity .zdr { padding-inline: 0; }
 .research-activity .tabs .activity-tabs { gap: 16px; }
+.research-activity .row { position: relative; isolation: isolate; }
+.research-activity .row:is(:hover, .sel) { background: transparent; }
+.research-activity .row::before {
+  content: "";
+  position: absolute;
+  inset: 2px -8px;
+  z-index: -1;
+  border-radius: 6px;
+  pointer-events: none;
+  transition: background-color .12s;
+}
+.research-activity .row:is(:hover, .sel)::before { background-color: var(--well); }
 .research-activity .row:last-child { border-bottom: 1px solid var(--hair); }
 .research-activity .row .ti { font-weight: 500; }
 .research-activity .example-try { align-self: center; }
